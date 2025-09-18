@@ -1,0 +1,79 @@
+# Small Socket Server
+
+A simple C++ socket server project designed for learning, experimentation, and as a starting point for more advanced networking applications.
+
+## Features
+
+- Basic TCP socket server implementation
+- Handles multiple simultaneous client connections
+- Simple message handling and response logic
+- Cross-platform support (Windows and Linux)
+- Easily extensible for custom protocols
+
+## Requirements
+
+- C++ compiler (e.g., g++, MSVC)
+- CMake (optional, for build automation)
+- Windows or Linux (with appropriate socket libraries)
+
+## Building
+
+### Using g++ (Linux)
+
+```bash
+g++ -o socket_server main.cpp
+```
+
+### Using MSVC (Windows)
+
+Open the project in Visual Studio and build, or use the Developer Command Prompt:
+
+```cmd
+cl /EHsc main.cpp ws2_32.lib
+```
+
+### Using CMake (Cross-platform)
+
+```bash
+mkdir build
+cd build
+cmake ..
+cmake --build .
+```
+
+## How to Use
+
+1. **Start the Server:**
+    Run the compiled executable. By default, the server listens on a specified port (see `main.cpp` for configuration).
+
+    ```bash
+    ./socket_server
+    ```
+
+2. **Connect Clients:**
+    Use telnet, netcat, or your own client to connect to the server:
+
+    ```bash
+    telnet 127.0.0.1 8080
+    ```
+
+    or
+
+    ```bash
+    nc 127.0.0.1 8080
+    ```
+
+3. **Send Messages:**
+    Type messages in the client. The server will process and respond according to its logic.
+
+4. **Stop the Server:**
+    Press `Ctrl+C` in the server terminal to stop.
+
+## Customization
+
+- Modify `main.cpp` to change the port, message handling, or add new features.
+- Extend the server to support different protocols or authentication as needed.
+
+## License
+
+This project is open source and available under the MIT License.
